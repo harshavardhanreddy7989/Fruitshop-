@@ -1,0 +1,159 @@
+items = []
+prices = []
+stock = []
+
+cart_items = []
+cart_qty = []
+
+total_revenue = 0
+
+while True:
+    print("="*5,'FRUIT INVENTORY MANAGEMENT',"="*5)
+    print("1. Owner")
+    print("2. User")
+    print("3. Exit")
+
+    role = input("Select Role: ")
+
+    if role == "1":
+        while True:
+            print("~"*8,'OWNER MENU',"~"*8)
+            print("1. Add Fruit")
+            print("2. Remove Fruit")
+            print("3. Update Fruit")
+            print("4. View Inventory")
+            print("5. Exit")
+
+            ch = input("Enter choice: ")
+
+            if ch == "1":
+                name = input("Enter fruit name: ")
+                price = int(input("Enter price per kg: "))
+                qty = int(input("Enter quantity (kg): "))
+
+                items.append(name)
+                prices.append(price)
+                stock.append(qty)
+
+                print("Fruit added successfully")
+
+            elif ch == "2":
+                name = input("Enter fruit name to remove: ")
+                if name in items:
+                    index = items.index(name)
+                    items.pop(index)
+                    prices.pop(index)
+                    stock.pop(index)
+                    print("Fruit removed")
+                else:
+                    print("Fruit not found")
+
+            elif ch == "3":
+                name = input("Enter fruit name to update: ")
+                if name in items:
+                    index = items.index(name)
+                    prices[index] = int(input("Enter new price per kg: "))
+                    stock[index] = int(input("Enter new quantity (kg): "))
+                    print("Fruit updated successfully")
+                else:
+                    print("Fruit not found")
+
+            elif ch == "4":
+                print('-'*8,'FRUIT INVENTORY','-'*8)
+                if len(items) == 0:
+                    print("Inventory is empty")
+                else:
+                    for i in range(len(items)):
+                        print(items[i], " | Price/kg:", prices[i], " | Stock:", stock[i], "kg")
+
+            elif ch == "5":
+                break
+            else:
+                print("Invalid choice")
+
+    elif role == "2":
+        while True:
+            print("~"*8,'USER MENU',"~"*8)
+            print("1. View Fruits")
+            print("2. Add to Cart")
+            print("3. Remove from Cart")
+            print("4. View Cart")
+            print("5. Billing")
+            print("6. Exit")
+
+            ch = input("Enter choice: ")
+
+            if ch == "1":
+                print('-'*8,'AVAILABLE FRUITS',"-"*8)
+                if len(items) == 0:
+                    print("No fruits available")
+                else:
+                    for i in range(len(items)):
+                        print(items[i], " | Price/kg:", prices[i], " | Available:", stock[i], "kg")
+
+            elif ch == "2":
+                name = input("Enter fruit name: ")
+                if name in items:
+                    index = items.index(name)
+                    qty = float(input("Enter quantity (kg): "))
+                    if qty <= stock[index]:
+                        cart_items.append(name)
+                        cart_qty.append(qty)
+                        print("Fruit added to cart")
+                    else:
+                        print("Not enough stock")
+                else:
+                    print("Fruit not available")
+
+            elif ch == "3":
+                name = input("Enter fruit name to remove from cart: ")
+                if name in cart_items:
+                    index = cart_items.index(name)
+                    cart_items.pop(index)
+                    cart_qty.pop(index)
+                    print("Fruit removed from cart")
+                else:
+                    print("Fruit not in cart")
+
+            elif ch == "4":
+                print("-"*8,'YOUR CART',"-"*8)
+                if len(cart_items) == 0:
+                    print("Cart is empty")
+                else:
+                    for i in range(len(cart_items)):
+                        print(cart_items[i], " | Qty:", cart_qty[i], "kg")
+
+            elif ch == "5":
+                bill = 0
+                print("-"*8,'BILL',"-"*8)
+
+                if len(cart_items) == 0:
+                    print("Cart is empty")
+                else:
+                    for i in range(len(cart_items)):
+                        item = cart_items[i]
+                        qty = cart_qty[i]
+                        index = items.index(item)
+
+                        cost = prices[index] * qty
+                        bill += cost
+                        stock[index] -= qty
+
+                        print(item, qty, "kg =", cost)
+
+                    total_revenue += bill
+                    cart_items.clear()
+                    cart_qty.clear()
+
+                    print("Total Bill Amount:", bill)
+
+            elif ch == "6":
+                break
+            else:
+                print("Invalid choice")
+
+    elif role == "3":
+        print("Thank you for using Fruit Inventory System")
+        break
+    else:
+        print("Invalid option")
